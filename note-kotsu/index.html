@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIに書かせないnoteの作り方｜3つの使い方とコピーできる頼み方｜タカ</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ground:#EEF6FC;--surface:#FFFFFF;--ink:#1A2B3C;--ink-2:#3D5266;--line:#C5DCEE;--accent:#F5C518;--accent-soft:#FFF6CC;--blue:#1F5F8B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;font-size:19px;line-height:1.85}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 48px}
+header{background:var(--surface);border-bottom:4px solid var(--line);padding:32px 0 28px}
+.kicker{display:inline-block;background:var(--accent);color:var(--ink);font-weight:700;font-size:17px;padding:4px 14px;border-radius:99px}
+h1{font-size:34px;line-height:1.35;margin:14px 0 10px;letter-spacing:.01em}
+h1 .mark{background:linear-gradient(transparent 60%,var(--accent-soft) 60%)}
+.lead{color:var(--ink-2);margin:0}
+h2{font-size:26px;line-height:1.4;margin:44px 0 14px;display:flex;gap:10px;align-items:center}
+h2 svg{flex-shrink:0}
+h3{font-size:22px;margin:24px 0 8px}
+p{margin:0 0 14px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:20px 20px 8px;margin:16px 0}
+.taka{display:block;background:var(--accent-soft);border-radius:18px;padding:16px 18px;margin:18px 0}
+.taka .name{font-weight:700;display:block}
+.flow{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+.flow div{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700}
+.flow small{display:block;font-weight:400;color:var(--ink-2);font-size:17px}
+.step{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:20px 14px 8px;margin:22px 0}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;font-size:30px;font-weight:700;flex-shrink:0}
+.step-head h3{margin:0;font-size:23px}
+.when{display:inline-block;background:var(--ground);border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:17px;color:var(--ink-2);margin:4px 0 12px}
+.prompt{border:2px solid var(--ink);border-radius:14px;margin:14px 0;overflow:hidden}
+.prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:8px 12px 8px 16px;font-size:17px;font-weight:700}
+.copy{white-space:nowrap;flex-shrink:0;font:inherit;font-size:17px;font-weight:700;background:var(--accent);color:var(--ink);border:0;border-radius:10px;padding:8px 16px;cursor:pointer;min-height:44px}
+.copy:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+pre{margin:0;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:18px;line-height:1.8;background:#fff;color:var(--ink)}
+.tip,.trouble{margin:8px 0 14px;font-size:18px;background:var(--ground);border-radius:12px;padding:10px 14px}
+.tip b,.trouble b{display:block}
+.note{font-size:17px;color:var(--ink-2)}
+ul,ol{padding-left:1.3em;margin:0 0 14px}
+li{margin:6px 0}
+.cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:16px;margin:14px 0;font-size:19px}
+.cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer{color:var(--ink-2);font-size:17px;border-top:2px solid var(--line);margin-top:40px;padding-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:17px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(min-width:620px){.flow{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <span class="kicker">コメントしてくれた方へ</span>
+    <h1>AIに<span class="mark">「書かせない」</span>noteの作り方</h1>
+    <p class="lead">3つの使い方と、そのままコピーして使える頼み方の文章</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<h2><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="#1A2B3C" stroke-width="2" stroke-linejoin="round"/></svg>はじめに</h2>
+<p>リールにコメントしてくださり、ありがとうございます。</p>
+<p>AIに「noteを書いて」と頼むと、すぐに文章が出てきます。でも、どこかで読んだような内容になりやすく、自分の言葉ではなくなってしまいます。</p>
+<p>このページでは、AIに文章を書かせるのではなく、<b>自分の体験を引き出してもらう</b>使い方をまとめました。</p>
+
+<div class="card">
+  <h3 style="margin-top:0">自己紹介</h3>
+  <p>タカです。2025年10月にAIを始めました。最初は、AIは若い人のものだと思っていました。いまは仕事の資料づくりや、Instagramの投稿にAIを使っています。</p>
+</div>
+
+<h2><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#1A2B3C" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#1A2B3C" stroke-width="2" stroke-linecap="round"/></svg>このページでできること</h2>
+<p>AIを「聞き手」と「厳しい読者」として使い、あなたの体験から記事の材料を集めて、読む人の役に立つ形に整えます。</p>
+<div class="flow">
+  <div>① 体験を聞き出してもらう<small>書く前</small></div>
+  <div>② 反論してもらう<small>下書きができたら</small></div>
+  <div>③ 削ってもらう<small>公開する前</small></div>
+</div>
+
+<h2><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="#1A2B3C" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#1A2B3C" stroke-width="2" stroke-linecap="round"/></svg>用意するもの</h2>
+<ul>
+  <li>ChatGPT、Claude、Geminiなど、ふだん使っているAI（無料版で試せます）</li>
+  <li>noteに書きたいテーマを1つ</li>
+</ul>
+<p class="note">AIのアプリにはマイク（音声入力）のボタンがあります。答えるときは、打つより話すほうが、思い出したことをそのまま出しやすいです。</p>
+
+<h2><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#1A2B3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>手順</h2>
+<p>どの頼み方も、【 】の中だけを自分の内容に書きかえて送ってください。</p>
+
+<section class="step">
+  <div class="step-head"><span class="num">1</span><h3>AIに書かせない。体験を聞き出してもらう</h3></div>
+  <span class="when">使うとき：書き始める前</span>
+  <p>AIに文章を作らせる前に、あなたにしか答えられない質問をしてもらいます。ここで出てきた答えが、記事の材料になります。</p>
+  <div class="prompt">
+    <div class="prompt-top">頼み方 1｜体験インタビュー<button class="copy" type="button">コピー</button></div>
+<pre>これから、私のnote記事の材料集めを手伝ってください。
+あなたは聞き手です。文章はまだ書かないでください。
+
+テーマ：【書きたいテーマ】
+
+私の体験を引き出す質問を、1回に1つだけしてください。
+次の順番で聞いてください。
+1. そのことを始めたきっかけ
+2. うまくいかなかったこと、困ったこと
+3. 具体的な場面（いつ、どこで、誰と、何を見たか）
+4. 数字（時間、お金、回数など）
+5. 気持ちがどう変わったか
+6. いま、読む人に伝えたいこと
+
+私の答えがあいまいなときは、具体的な場面を聞き返してください。
+私が「まとめて」と送ったら、ここまでの答えを、私の言葉のまま、時間の順に箇条書きにしてください。
+数字が入っている行には「★」を付けてください。</pre>
+  </div>
+  <div class="tip"><b>うまくいくコツ：</b><span>うまく話そうとせず、思い出した順に話して大丈夫です。</span></div>
+  <div class="trouble"><b>つまずいたとき：</b><span>AIが文章を書き始めたら「まだ書かないで、次の質問をしてください」と送ります。</span></div>
+</section>
+
+<div class="taka"><span class="name">タカから</span><span>私も最初は「AIに書いてもらえば早い」と思っていました。でも、質問に答えていくと、自分でも忘れていた場面が出てきます。そこが、その人にしか書けない部分だと思います。</span></div>
+
+<section class="step">
+  <div class="step-head"><span class="num">2</span><h3>AIに褒めさせない。反論してもらう</h3></div>
+  <span class="when">使うとき：下書きができたら</span>
+  <p>下書きは、1の材料をもとに自分の言葉で書きます。そのあとAIに「疑い深い読者」になってもらい、納得できないところを挙げてもらいます。</p>
+  <div class="prompt">
+    <div class="prompt-top">頼み方 2｜読者からの反論<button class="copy" type="button">コピー</button></div>
+<pre>あなたは、この記事を読むかどうか迷っている読者です。
+時間もお金も、慎重に使いたいと考えています。
+
+褒める言葉はいりません。
+読んで「本当に？」「自分にもできるの？」「なぜそう言えるの？」と感じるところを、5つ挙げてください。
+
+それぞれについて、
+・記事のどの部分か
+・なぜ納得できないか
+・私の体験の何を書き足せば納得できそうか
+を短く教えてください。
+記事そのものは書き直さないでください。
+
+下書き：
+【ここに下書きを貼る】</pre>
+  </div>
+  <div class="tip"><b>うまくいくコツ：</b><span>出てきた疑問には、AIの言葉ではなく、自分の体験で答える文を書き足します。</span></div>
+  <div class="trouble"><b>つまずいたとき：</b><span>褒め言葉が返ってきたら「褒めなくていいので、疑問だけを出してください」と送ります。</span></div>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="num">3</span><h3>AIで長々と書かない。削ってもらう</h3></div>
+  <span class="when">使うとき：公開する前</span>
+  <p>文字数が多いほど良い記事になるわけではありません。読む人が「今日やってみよう」と思える部分を残し、それ以外を削ります。</p>
+  <div class="prompt">
+    <div class="prompt-top">頼み方 3｜削る場所さがし<button class="copy" type="button">コピー</button></div>
+<pre>次の原稿を短くしたいので、手伝ってください。
+文章は書き足さないでください。
+
+1. 誰にでも言える一般的な文や、同じことのくり返しを、そのまま抜き出してください。
+2. 読んだ人がこの記事を読み終えてすぐにできる行動を、原稿の中から最大3つ挙げてください。原稿の中に無ければ「見つかりません」と答えてください。
+3. 1で抜き出した文を消すと、どのくらい短くなるかを教えてください。
+
+原稿：
+【ここに原稿を貼る】</pre>
+  </div>
+  <div class="tip"><b>うまくいくコツ：</b><span>消すかどうかは自分で決めます。残したい文は残して大丈夫です。</span></div>
+  <div class="trouble"><b>つまずいたとき：</b><span>「すぐにできる行動」が見つからないときは、1の材料に戻って、自分が実際にやったことを書き足します。</span></div>
+</section>
+
+<div class="taka"><span class="name">タカから</span><span>AIは「書かせる道具」ではなく、あなたの体験を「掘る道具」です。3つとも、最後に決めるのは自分、というところは同じです。一つずつ試してみましょう。</span></div>
+
+<h2><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" fill="none" stroke="#1A2B3C" stroke-width="2" stroke-linejoin="round"/></svg>さいごに</h2>
+<p>退職後に向けて、AIで収入の柱をつくる方法を発信しています。この頼み方を使ってnoteを書いてみたら、ぜひ見せてくださいね。</p>
+<a class="cta" href="https://www.instagram.com/taka_ai_mirai/" target="_blank" rel="noopener">@taka_ai_mirai をフォローする</a>
+
+<footer>2026年12月時点の情報です。各AIの画面や機能は変わることがあるので、最新の表示を確認してください。</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">コピーしました</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var text=btn.closest('.prompt').querySelector('pre').innerText;
+    var done=function(){var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1600);btn.textContent='コピー済み';setTimeout(function(){btn.textContent='コピー'},1600)};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else{fallback()}
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+  });
+});
+</script>
+</body>
+</html>
