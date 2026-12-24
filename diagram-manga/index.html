@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPTの長い回答を図解と漫画に｜3つのコピペ用プロンプト｜タカ</title><meta name="description" content="スマホ写真の整理を例に、ChatGPTの文章を図解と3コマ漫画に変える初心者向けガイド。">
+<style>
+:root{--ground:#EEF6FC;--surface:#fff;--ink:#1A2B3C;--ink2:#3D5266;--line:#C5DCEE;--accent:#F5C518;--soft:#FFF6CC;--blue:#1F5F8B}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0;background:var(--ground);color:var(--ink);font:19px/1.85 Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;overflow-wrap:anywhere}.wrap{max-width:680px;margin:auto;padding:0 18px 42px}header{background:#fff;border-bottom:4px solid var(--line);padding:28px 0 24px}header .wrap{padding-bottom:0}.badge{display:inline-block;background:var(--accent);color:var(--ink);font-weight:700;font-size:16px;border-radius:99px;padding:3px 14px}h1{font-size:clamp(28px,6.5vw,36px);line-height:1.35;margin:14px 0 10px}mark{background:linear-gradient(transparent 60%,var(--soft) 60%);color:inherit}h2{font-size:26px;line-height:1.4;margin:38px 0 12px}h3{font-size:23px;line-height:1.5;margin:0}.lead,.note{color:var(--ink2)}.note,footer{font-size:16px}p{margin:0 0 14px}.flow{display:grid;grid-template-columns:1fr;gap:8px;margin:18px 0}.flow div{background:white;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700}.flow small{display:block;font-size:16px;font-weight:400;color:var(--ink2)}.step,.card{background:white;border:2px solid var(--line);border-radius:18px;padding:18px 14px;margin:20px 0}.step-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}.num{display:grid;place-items:center;background:var(--ink);color:white;min-width:49px;height:49px;font-weight:700;font-size:27px;border-radius:50%}.prompt{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin:14px 0}.prompt-top{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:white;padding:7px 9px 7px 12px;font-size:16px;font-weight:700;gap:8px}.copy{flex-shrink:0;white-space:nowrap;border:0;border-radius:9px;background:var(--accent);color:var(--ink);font:700 16px/1.4 inherit;font-family:inherit;font-size:16px;font-weight:700;padding:10px 14px;min-height:44px;cursor:pointer}.copy:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}pre{margin:0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:inherit;font-size:18px;background:#fff;color:var(--ink);user-select:text}.tip{background:var(--soft);padding:12px 15px;border-radius:12px;font-size:17px}.tip strong{display:block}.cta{display:block;text-align:center;border-radius:13px;padding:12px 16px;color:white;text-decoration:none;font-weight:700;background:var(--ink);margin:12px 0;min-height:48px}.secondary{background:white;color:var(--blue);border:2px solid var(--line)}a{color:var(--blue)}ul{padding-left:1.3em;margin:8px 0 16px}li{margin:7px 0}.status{display:block;font-size:16px;color:var(--blue);margin:0 12px;min-height:1.6em}.preview{display:grid;gap:8px;margin:14px 0}.preview div{border-radius:10px;border:1px solid var(--line);padding:10px;text-align:center;font-size:16px;background:var(--ground)}.preview b{display:block;font-size:18px}footer{border-top:2px solid var(--line);margin-top:35px;padding-top:14px;color:var(--ink2)}@media(min-width:590px){.flow,.preview{grid-template-columns:repeat(3,1fr)}}@media print{body{background:white;font-size:11pt}.wrap{max-width:none;padding:0}header{padding:0 0 10px}h1{font-size:22pt}h2{font-size:16pt;margin:12pt 0 5pt}h3{font-size:14pt}.step,.card{padding:10pt;margin:10pt 0;break-inside:avoid}.copy,.status,.cta{display:none!important}pre{font-size:11pt;padding:8pt}.prompt-top{color:black;background:white;padding:4pt}.flow,.preview{grid-template-columns:repeat(3,1fr)}.tip,.note,footer{font-size:10pt}.num{min-width:34px;height:34px;font-size:17px}a{color:black}}
+
+.hero-examples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+.hero-examples a{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:7px;overflow:hidden;min-width:0}
+.hero-examples img{width:100%;height:auto;border-radius:6px;display:block;aspect-ratio:3/4;object-fit:contain}
+.hero-examples span{font-size:16px;font-weight:bold;text-align:center;padding:6px 0 2px}
+.example{margin:20px 0 14px;background:var(--ground);padding:12px;border:1px solid var(--line);border-radius:14px;break-inside:avoid}
+.example img{display:block;width:100%;height:auto;margin:auto;border-radius:8px;background:#fff;object-fit:contain}
+.example a{display:block;color:inherit;text-decoration:none}
+.example figcaption{font-size:16px;line-height:1.65;color:var(--ink2);margin-top:10px}
+.example strong{font-size:18px;display:block;color:var(--ink)}
+.result{padding:12px}
+.result img{max-width:540px}
+.demo-tag{display:inline-block;font-size:14px;font-weight:700;color:var(--blue);background:white;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.zoom{display:block;color:var(--blue);font-size:15px;font-weight:700;text-align:right}
+.steps-tips{background:white;padding:10px 14px;border-left:4px solid var(--line);font-size:17px;margin:14px 0}
+@media print {
+@page{size:A4;margin:13mm}
+.hero-examples{display:grid;max-width:116mm;margin:7pt auto}
+.hero-examples img{max-height:64mm}
+.hero-examples span{font-size:10pt}
+.example{padding:7pt;margin:6pt 0;break-inside:avoid}
+.example img{max-height:52mm;object-fit:contain;width:auto;max-width:100%}
+.result img{max-height:115mm}
+.example figcaption,.example strong,.demo-tag,.zoom{font-size:10pt}
+.zoom{display:none}
+.step{break-inside:auto}
+.step-head,.prompt{break-inside:avoid}
+.step#step2,.step#step3{break-before:page}
+.prompt{margin:8pt 0}
+h2,h3{break-after:avoid}
+.steps-tips{font-size:10pt}
+}
+/* Fit the whole web page to a narrow phone viewport. */
+.wrap{width:100%;min-width:0}
+.hero-examples{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero-examples img{min-width:0}
+@media print{
+html,body{font-size:10.5pt;line-height:1.5}
+.wrap{width:auto}
+header{padding:0 0 6pt}
+h1{font-size:20pt;margin:5pt 0}
+h2{margin:9pt 0 4pt}
+h3{font-size:14pt}
+p{margin:0 0 6pt}
+.hero-examples{display:none}
+.card,.step{padding:7pt;margin:7pt 0}
+.flow{gap:5pt;margin:6pt 0}
+.flow div{padding:4pt;font-size:10pt}
+.flow small{font-size:9pt}
+.step-head{margin:0 0 4pt}
+.prompt{margin:5pt 0}
+pre{padding:6pt;font-size:10.5pt}
+.example{margin:6pt 0;padding:6pt}
+.example img{max-height:32mm}
+.example figcaption{margin-top:4pt;line-height:1.4}
+.result img{max-height:104mm}
+.demo-tag{margin-bottom:4pt}
+#correction{break-before:page}
+footer{margin-top:10pt;padding-top:7pt}
+}
+@media print{main > .card:first-child,.flow{display:none}.step .example{padding:5pt}.step{margin:5pt 0}.step .example figcaption{margin-top:3pt}.step:not(#step2):not(#step3) .example img{max-height:29mm}}</style></head><body>
+<header><div class="wrap"><span class="badge">50代からのAI活用｜タカ</span><h1>ChatGPTの長い回答を<br><mark>図解と漫画に</mark></h1><p class="lead">読むのが大変な説明も、ひと目で分かる画像に。スマホで試せる3つの頼み方をまとめました。</p><div class="hero-examples" aria-label="実際の完成例"><a href="#step2"><img src="images/diagram_generated.png" alt="紺・水色・黄色の写真整理3ステップの図解"><span>実際の図解 ↓</span></a><a href="#step3"><img src="images/manga_generated.png" alt="60代の夫婦が写真を整理する3コマ漫画"><span>実際の漫画 ↓</span></a></div></div></header>
+<main class="wrap"><div class="card"><p><strong>リールを見てくださり、ありがとうございます。</strong><br>タカです。ChatGPTの回答が長くて、どこから手をつけたらいいか迷うことはありませんか？ 同じチャットで「図解にして」「3コマ漫画にして」と頼むだけで、理解しやすくなることがあります。</p><a class="cta" href="#steps">3つの頼み方を見る ↓</a><a class="cta secondary" href="prompts.txt" download="ChatGPT図解漫画_プロンプト3選.txt">まとめてダウンロード（TXT）</a></div>
+<div class="flow"><div>① 教えてもらう<small>説明を3つの手順に</small></div><div>② 図解にする<small>同じチャットで画像化</small></div><div>③ 漫画にする<small>会話で楽しく理解</small></div></div>
+<h2 id="steps">実践：スマホ写真の整理</h2><p>ChatGPTを開き、下の頼み方をコピーしてメッセージ欄に貼り付け、送信してください。実際の写真や個人情報を入れる必要はありません。</p>
+<section class="step"><div class="step-head"><span class="num">1</span><h3>まず、文章で聞く</h3></div><p>難しい説明にならないよう、三つの手順で教えてもらいます。</p><div class="prompt"><div class="prompt-top">頼み方①<button class="copy" type="button" data-copy="p1">コピー</button></div><pre id="p1">スマホにたまった写真を安全に整理する方法を、AI初心者にも分かるよう三つの手順で教えてください。大切な写真を誤って消さないよう、削除前にバックアップを確認することも入れてください。</pre><span class="status" aria-live="polite"></span></div><figure class="example"><span class="demo-tag">動画で使った実際の操作画面</span><a href="images/01_question_input_crop.png" target="_blank" rel="noopener"><img src="images/01_question_input_crop.png" alt="ChatGPTの入力欄に写真整理の頼み方を入れて送信する例"><span class="zoom">タップして拡大 ↗</span></a><figcaption><strong>入力して送信</strong>上の頼み方をコピーし、ChatGPTの入力欄に貼り付けて送信します。画面の表示は機種やアプリによって異なります。</figcaption></figure><figure class="example"><span class="demo-tag">回答の一部</span><a href="images/02_long_answer_crop.png" target="_blank" rel="noopener"><img src="images/02_long_answer_crop.png" alt="独立したバックアップを確認し、残す写真を分類するChatGPTの文章回答"><span class="zoom">タップして拡大 ↗</span></a><figcaption><strong>長い文章が返ってきたら</strong>この回答を、次のステップで分かりやすい図にします。</figcaption></figure><p class="note">例：スマホの種類や写真の保存先が分かるなら、iPhone／Androidなどを追記すると具体的になります。</p></section>
+<section class="step" id="step2"><div class="step-head"><span class="num">2</span><h3>図解画像にする</h3></div><p>回答が出たら<strong>同じチャット</strong>で次を送ります。「画像」を指定するのがポイントです。</p><div class="prompt"><div class="prompt-top">頼み方②<button class="copy" type="button" data-copy="p2">コピー</button></div><pre id="p2">今の回答を、3ステップの図解画像1枚にしてください。内容は変えず、短く大きな日本語で、各ステップにイラストを添えてください。上から順に読める配置にしてください。</pre><span class="status" aria-live="polite"></span></div><figure class="example"><span class="demo-tag">同じチャットで入力</span><a href="images/03_diagram_prompt_crop.png" target="_blank" rel="noopener"><img src="images/03_diagram_prompt_crop.png" alt="ChatGPTに3ステップの図解画像を依頼する実演画面"><span class="zoom">タップして拡大 ↗</span></a><figcaption>動画の実演では、縦長の比率や配色も指定しています。初めて試す場合は、上の短いプロンプトで十分です。</figcaption></figure><figure class="example result"><span class="demo-tag">完成例｜リールで使用した画像</span><a href="images/diagram_generated.png" target="_blank" rel="noopener"><img src="images/diagram_generated.png" alt="図解：バックアップを確認、残す写真を分類、アルバムで整理の3ステップ"><span class="zoom">タップして拡大 ↗</span></a><figcaption><strong>文章が、ひと目で分かる図に！</strong>3つの手順がイラストと短い言葉で整理されます。作成したAI画像は内容と文字を確認しましょう。</figcaption></figure></section>
+<section class="step" id="step3"><div class="step-head"><span class="num">3</span><h3>3コマ漫画にもする</h3></div><p>今度は文章の内容を、会話がある漫画に変えてみましょう。元の回答を基準にするので、図解から内容がずれるのを防げます。</p><div class="prompt"><div class="prompt-top">頼み方③<button class="copy" type="button" data-copy="p3">コピー</button></div><pre id="p3">元の回答と同じ内容を、3コマ漫画の画像1枚にしてください。登場人物は60代の架空の夫婦。セリフは短く、文字は大きく読みやすくしてください。写真の削除を促さず、バックアップを確かめる場面を入れてください。</pre><span class="status" aria-live="polite"></span></div><figure class="example"><span class="demo-tag">同じチャットで入力</span><a href="images/04_manga_prompt_crop.png" target="_blank" rel="noopener"><img src="images/04_manga_prompt_crop.png" alt="元の回答を60代の架空の夫婦の3コマ漫画にする依頼の実演画面"><span class="zoom">タップして拡大 ↗</span></a><figcaption>実演では、登場人物の動きや3コマの場面、注意事項を追加で指定しました。</figcaption></figure><figure class="example result"><span class="demo-tag">完成例｜リールで使用した画像</span><a href="images/manga_generated.png" target="_blank" rel="noopener"><img src="images/manga_generated.png" alt="写真整理の3コマ漫画。夫婦がバックアップを確認し、写真を分類してアルバムにまとめる"><span class="zoom">タップして拡大 ↗</span></a><figcaption><strong>難しい内容も、会話で楽しく理解！</strong>図解と同じ3つの手順を、夫婦の会話とイラストで表現しています。</figcaption></figure><p class="note">画像作成には時間がかかることがあります。利用上限に達したら、画面に出る案内に従ってください。</p></section>
+<h2 id="correction">文字や内容が違っていたら？</h2><p>画像を元の回答と見比べて、手順、数字、文字を確認します。違っている部分は、同じチャットで修正をお願いできます。</p><div class="prompt"><div class="prompt-top">修正用（おまけ）<button class="copy" data-copy="p4" type="button">コピー</button></div><pre id="p4">元の文章と画像を見比べ、手順や日本語の文字に間違いがある部分だけ修正してください。内容は変えず、文字を大きく読みやすくしてください。</pre><span class="status" aria-live="polite"></span></div>
+<div class="steps-tips"><strong>図解と漫画を作ったらチェック！</strong><br>☑ 元の回答と手順の順番が同じ？<br>☑ 日本語の文字に誤りはない？<br>☑ 注意事項は抜けていない？</div><div class="tip"><strong>大切な写真を守るために</strong>写真の削除は行わなくても、この練習はできます。iCloud写真やGoogleフォトの同期中は、削除がほかの端末やクラウドにも及ぶことがあります。整理する前に、独立したバックアップで写真を開けることを確認しましょう。分からなければ削除せず、公式案内を確認してください。</div>
+<h2>ほかの場面でも試してみよう</h2><ul><li>料理のレシピを、分量が見やすい手順図に</li><li>スマホの設定方法を、操作の順番が分かるイラストに</li><li>旅行の持ち物リストを、チェック用の図解に</li></ul><p>②や③の「今の回答」「元の回答」は、別の質問にもそのまま使えます。画像はあくまでも理解するための補助です。大切な内容は原文・公式資料を確認してください。</p>
+<a class="cta" href="prompts.txt" download="ChatGPT図解漫画_プロンプト3選.txt">3つのプロンプトを保存する（TXT）</a><button class="cta secondary" type="button" onclick="window.print()" style="width:100%;font:inherit;cursor:pointer">印刷・PDF保存</button>
+<div class="card"><p>定年後の暮らしにAIを活かしたい方、一緒に楽しみましょう。</p><a class="cta" href="https://www.instagram.com/taka_ai_mirai/">Instagramでタカをフォロー</a></div>
+<footer><strong>参考（公式情報）</strong><ul><li><a href="https://help.openai.com/ja-jp/articles/11084440-images-in-chatgpt">OpenAI：ChatGPTの画像作成・編集</a></li><li><a href="https://support.apple.com/ja-jp/104967">Apple：写真を削除する前の注意</a></li><li><a href="https://support.google.com/photos/answer/6128858?hl=ja">Google：Googleフォトで写真を削除する際の注意</a></li></ul><p>ChatGPTの機能や利用枠はプラン・アプリの状態によって異なります。2026年12月23日確認。</p>© タカ / taka_ai_mirai</footer>
+</main><script>async function copyText(el){var value=el.textContent.trim();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true}}catch(e){}var a=document.createElement('textarea');a.value=value;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:0;top:0;opacity:0;';document.body.appendChild(a);a.select();a.setSelectionRange(0,value.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',async function(){var item=document.getElementById(b.dataset.copy),s=b.closest('.prompt').querySelector('.status'),ok=await copyText(item);if(ok){b.textContent='コピー済み';s.textContent='ChatGPTの入力欄に貼り付けてください。';setTimeout(function(){b.textContent='コピー'},2200)}else{s.textContent='コピーできない場合は、文章を長押しして選択・コピーしてください。';var range=document.createRange();range.selectNodeContents(item);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}})});</script></body></html>
