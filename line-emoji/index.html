@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIで動くLINE絵文字を作る手順｜タカ</title>
+<meta name="description" content="ChatGPTで絵柄を作り、APNGにまとめ、LINE Creators Marketへ申請するまでの手順とコピペ用の指示文。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-size:17px;line-height:1.85;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:36px 20px 72px}
+h1{font-size:29px;line-height:1.45;margin:6px 0 14px}
+h2{font-size:23px;line-height:1.5;margin:60px 0 12px;padding-top:20px;border-top:2px solid #222}
+h3{font-size:18px;margin:30px 0 6px}
+p{margin:0 0 14px}
+.free{color:#04703a;font-weight:700;margin:0}
+.small{font-size:14.5px;color:#565c65}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#dce6ec;border-radius:16px;padding:16px;margin:18px 0 8px;padding-inline:12px}
+.grid figure,.frames figure{margin:0;text-align:center}
+.grid img{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:#444;line-height:1.4;margin-top:4px}
+.frames{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.frames img{width:100%;height:auto;display:block;background:#f3f4f6;border-radius:10px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0;padding:0;list-style:none}
+.flow li{background:#f3f4f6;border-radius:14px;padding:14px 10px;text-align:center;font-weight:700;line-height:1.5;font-size:16px}
+.flow b{display:block;color:#04703a;font-size:24px}
+.prompt{background:#f3f4f6;border-radius:14px;padding:16px;margin:12px 0 22px}
+.prompt pre{margin:0 0 14px;white-space:pre-wrap;font:inherit;font-size:16px;line-height:1.75}
+button{width:100%;min-height:52px;border:0;border-radius:26px;background:#04803f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #222;outline-offset:3px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:11px 6px;border-bottom:1px solid #dde0e4;vertical-align:top;font-size:16px}
+th{width:38%;font-weight:700}
+ol,ul{padding-left:1.4em;margin:0 0 14px}
+li{margin-bottom:7px}
+a{color:#04703a}
+.warn{border:2px solid #222;border-radius:14px;padding:14px 16px;margin:20px 0}
+.warn p:last-child{margin:0}
+@media(max-width:420px){.grid{gap:6px}.flow li{font-size:14.5px;padding:12px 4px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<p class="free">無料資料・登録不要</p>
+<h1>AIで動くLINE絵文字を作る手順</h1>
+<p>ChatGPTで絵柄を作り、少しずつ動かして、LINE Creators Marketに販売の申請をするまでをまとめました。指示文はボタンでコピーできます。</p>
+
+<div class="grid">
+<figure><img src="emoji/01_smile.png" width="180" height="180" alt="両手を上げて笑うダックスフンド"><figcaption>笑顔</figcaption></figure>
+<figure><img src="emoji/02_ojigi.png" width="180" height="180" alt="おじぎをするダックスフンド"><figcaption>おじぎ</figcaption></figure>
+<figure><img src="emoji/03_hakushu.png" width="180" height="180" alt="拍手をするダックスフンド"><figcaption>拍手</figcaption></figure>
+<figure><img src="emoji/04_arigato.png" width="180" height="180" alt="赤いハートをかかえるダックスフンド"><figcaption>ありがとう</figcaption></figure>
+<figure><img src="emoji/05_ok.png" width="180" height="180" alt="片手を上げてうなずくダックスフンド"><figcaption>OK</figcaption></figure>
+<figure><img src="emoji/06_bye.png" width="180" height="180" alt="手をふるダックスフンド"><figcaption>バイバイ</figcaption></figure>
+<figure><img src="emoji/07_bikkuri.png" width="180" height="180" alt="びっくりして跳ねるダックスフンド"><figcaption>びっくり</figcaption></figure>
+<figure><img src="emoji/08_oyasumi.png" width="180" height="180" alt="丸くなって眠るダックスフンド"><figcaption>おやすみ</figcaption></figure>
+</div>
+<p class="small">この資料用に作った見本です。LINEの審査を受ける前の例で、販売中の商品ではありません。1〜2秒の動きを2〜3回くり返して止まります。<button type="button" id="replay" style="margin-top:12px">もう一度動かす</button></p>
+
+<ol class="flow">
+<li><b>1</b>絵柄を<br>8種類作る</li>
+<li><b>2</b>動きをつけ<br>APNGにする</li>
+<li><b>3</b>登録して<br>申請する</li>
+</ol>
+
+<h2>先に確認：絵文字の決まり</h2>
+<p>「アニメーション絵文字」は、動くスタンプとは別の種類です。大きさも枚数も違います。</p>
+<table>
+<tr><th>1セットの数</th><td>8〜40個</td></tr>
+<tr><th>1個の大きさ</th><td>180×180ピクセル</td></tr>
+<tr><th>形式</th><td>APNG（動くPNG）、背景は透過</td></tr>
+<tr><th>コマ数</th><td>1個につき5〜20コマ</td></tr>
+<tr><th>再生時間</th><td>くり返し1〜4回、全部で4秒以内</td></tr>
+<tr><th>容量</th><td>1個300KB以内</td></tr>
+<tr><th>色と解像度</th><td>RGB、72dpi以上</td></tr>
+<tr><th>タブ画像</th><td>96×74ピクセル、動かないPNG</td></tr>
+</table>
+<p class="small">2026/12/24に<a href="https://creator.line.me/ja/guideline/animationemoji/">LINE公式の制作ガイドライン</a>と照合しました。変わることがあるので、作る前にもう一度見てください。</p>
+
+<h2>1　絵柄を8種類作る</h2>
+<p>最初にキャラクターを1体だけ決めます。見本はダックスフンドです。「ダックスフンド」と「緑のバンダナ」を、好きな動物や小物に変えて使ってください。先に8種類を頼むと、顔や色がばらばらになりやすいためです。</p>
+<h3>指示文A　キャラクターを決める</h3>
+<div class="prompt"><pre id="p1">黒と茶のふわふわした毛並みの、完全オリジナルのダックスフンドを1匹考えて、画像を1枚作ってください。
+
+・本物の犬のような毛並みの、立体的でかわいい3D
+・緑のバンダナを首に巻く
+・小さく表示しても表情が分かる、大きめの顔
+・正面向き、頭から手の先まで切れずに入る
+・背景は透過
+・文字は入れない
+・既存のキャラクター、有名人、企業のロゴに似せない</pre><button type="button" data-copy="p1">指示文Aをコピー</button></div>
+<h3>指示文B　8種類に広げる</h3>
+<p>気に入った1体ができたら、同じチャットで続けて送ります。</p>
+<div class="prompt"><pre id="p2">今のキャラクターと同じ顔、同じ毛の色と模様、同じバンダナのまま、日常会話で使いやすい絵文字を8種類作ってください。
+
+1 笑顔
+2 おじぎ
+3 拍手
+4 ありがとう（ハートを持つ）
+5 OK（片手を上げてうなずく）
+6 バイバイ（手をふる）
+7 びっくり（両手をほおに当てる）
+8 おやすみ（丸くなって眠る）
+
+・1種類につき画像を1枚ずつ、正方形で作る
+・キャラクターの大きさと位置をそろえる
+・背景は透過、文字は入れない
+まず1の笑顔から作ってください。</pre><button type="button" data-copy="p2">指示文Bをコピー</button></div>
+<p>1枚できたら「次は2のおじぎをお願いします」と続けます。形が崩れたら「最初の画像と同じ顔に戻して」と伝えてください。</p>
+
+<h2>2　動きをつけてAPNGにする</h2>
+<p>パラパラ漫画と同じです。少しずつ違う画像を順番に並べると、動いて見えます。下は「おじぎ」の見本から抜き出した5コマです。</p>
+<div class="frames">
+<figure><img src="images/ojigi_1.png" width="180" height="180" alt="おじぎ 深く下げた姿"><figcaption>1</figcaption></figure>
+<figure><img src="images/ojigi_2.png" width="180" height="180" alt="おじぎ 頭を上げ始める"><figcaption>2</figcaption></figure>
+<figure><img src="images/ojigi_3.png" width="180" height="180" alt="おじぎ 起き上がる途中"><figcaption>3</figcaption></figure>
+<figure><img src="images/ojigi_4.png" width="180" height="180" alt="おじぎ まっすぐ座った姿"><figcaption>4</figcaption></figure>
+<figure><img src="images/ojigi_5.png" width="180" height="180" alt="おじぎ また頭を下げる"><figcaption>5</figcaption></figure>
+</div>
+<h3>指示文C　コマの画像を作る</h3>
+<div class="prompt"><pre id="p3">「おじぎ」の絵文字を動かすために、少しずつ動きの違う画像を5枚作ってください。
+
+1枚目：深くおじぎする（静止画でも意味が分かる姿）
+2枚目：少し頭を上げる
+3枚目：まっすぐ立つ
+4枚目：少し頭を下げる
+5枚目：さらに頭を下げる
+
+・顔、毛の色と模様、バンダナ、足の位置は変えない
+・1枚ずつ別の画像にする
+・背景は透過、文字は入れない</pre><button type="button" data-copy="p3">指示文Cをコピー</button></div>
+<h3>指示文D　1つの動く画像にまとめる</h3>
+<p>作ったコマの画像を、順番どおりに添付して送ります。</p>
+<div class="prompt"><pre id="p4">添付した画像を、番号順につないで1つのAPNG（動くPNG）にしてください。
+
+・大きさは180×180ピクセル
+・全部で1秒、くり返しは3回
+・背景の透過を残す
+・ファイルは300KB以内。超えるときは、色の数を減らして軽くする
+・ファイル名は ojigi.png
+
+できたら、大きさ、コマ数、再生時間、容量を調べて表で教えてください。</pre><button type="button" data-copy="p4">指示文Dをコピー</button></div>
+<ul>
+<li>ご利用のプランや時期によって、ファイルを作れないことがあります。そのときは、APNGの書き出しに対応したアプリを使ってください。</li>
+<li>できたファイルはブラウザで開くと、動きを確認できます。写真アプリでは止まって見えることがあります。</li>
+<li>最初のコマは静止画としても表示されます。おじぎなどの意味がその1枚でも伝わるようにし、小さな表示で白い背景・暗い背景の両方を確かめてください。</li>
+</ul>
+
+<h2>3　登録して販売を申請する</h2>
+<ol>
+<li><a href="https://creator.line.me/ja/">LINE Creators Market</a>にログインし、クリエイターの登録をします。</li>
+<li>新規登録で「絵文字」に進み、アニメーション絵文字を選びます。</li>
+<li>タイトル、説明文、クリエイター名、コピーライトを入れます。</li>
+<li>動く絵文字とタブ画像をアップロードします。</li>
+<li>販売エリアと価格を選びます。日本のほか、台湾やタイなども選べます。</li>
+<li>見え方を確認して、審査を申請します。</li>
+</ol>
+<p class="small">画面の名前や順番は変わることがあります。迷ったら<a href="https://creator.line.me/ja/howto/">公式の作り方</a>を見てください。</p>
+
+<h3>アップロード前のファイル準備</h3>
+<ul>
+<li>動く絵文字は番号の名前にします。8個なら <b>001.png〜008.png</b> です。指示文Dで作った ojigi.png なども、ここで番号に変えます。</li>
+<li>タブ用に、動かないPNGを1枚用意します。大きさは96×74ピクセルです。</li>
+<li>まとめて送るときはZIPにします。<b>20MB以下</b>にしてください。</li>
+<li>メイン絵文字を4つ選びます。</li>
+<li>画像はすべてRGB、72dpi以上にします。</li>
+<li>くり返しは1〜4回、全部の再生を4秒以内にします。1秒の動きを3回なら、3秒です。</li>
+<li>まったく同じコマが続くと、1つにまとめられることがあります。少しずつ絵を変えてください。</li>
+</ul>
+<p class="small">この資料の見本は審査前のものです。申請には、自分で作った絵柄を使うことをおすすめします。<br>照合日：2026/12/24（<a href="https://creator.line.me/ja/guideline/animationemoji/">アニメーション絵文字</a>、<a href="https://creator.line.me/ja/guideline/emoji/detail/">絵文字の詳しい決まり</a>）</p>
+
+<h3>指示文E　タイトルと説明文を作る</h3>
+<div class="prompt"><pre id="p5">添付した絵文字8種類の、販売用のタイトルと説明文を作ってください。
+
+・日本語と英語の両方
+・タイトルは短く、キャラクターの特徴が伝わるものを3案
+・説明文は1〜2文で、どんな会話に使えるかを書く
+・売れる、人気など、事実か分からないことは書かない
+・ほかの作品名、会社名、人名は使わない</pre><button type="button" data-copy="p5">指示文Eをコピー</button></div>
+
+<h2>申請の前に確認すること</h2>
+<ul>
+<li>8個以上あり、全部180×180ピクセルになっている</li>
+<li>背景が透けていて、白い四角が残っていない</li>
+<li>既存のキャラクターや有名人、ロゴに似ていない</li>
+<li>使ったAIサービスの利用条件で、販売に使ってよいことを確かめた</li>
+<li>申請画面にAIの利用についての質問があれば、事実のとおりに答える</li>
+</ul>
+<div class="warn"><p>審査に通ること、売れること、収入になることを約束する資料ではありません。まずは自分で使う分を1個作ってみるところから始めてください。</p></div>
+
+<h2>公式ページ</h2>
+<ul>
+<li><a href="https://creator.line.me/ja/guideline/animationemoji/">アニメーション絵文字の制作ガイドライン</a></li>
+<li><a href="https://creator.line.me/ja/guideline/animationemoji/detail/">アニメーション絵文字の詳しい決まり</a></li>
+<li><a href="https://creator.line.me/ja/guideline/emoji/detail/">絵文字の詳しい決まり</a></li>
+<li><a href="https://creator.line.me/ja/review_guideline/">審査ガイドライン</a></li>
+<li><a href="https://creator.line.me/ja/howto/">作り方と登録の流れ</a></li>
+</ul>
+<p><a href="../library/">← 無料資料一覧へ戻る</a></p>
+<p class="small">この資料はLINEヤフー株式会社、OpenAIの公式資料ではありません。作成：タカ（@taka_ai_mirai）2026年12月</p>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener("click",function(){
+    var el=document.getElementById(b.dataset.copy);
+    function done(){b.textContent="コピーしました";setTimeout(function(){b.textContent=label},2000)}
+    function select(){
+      var r=document.createRange();r.selectNodeContents(el);
+      var s=getSelection();s.removeAllRanges();s.addRange(r);
+      var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+      if(ok){s.removeAllRanges();done()}else{b.textContent="文字を選びました。長押しでコピーしてください"}
+    }
+    if(navigator.clipboard&&isSecureContext){navigator.clipboard.writeText(el.textContent).then(done,select)}else{select()}
+  });
+});
+document.getElementById("replay").addEventListener("click",function(){
+  document.querySelectorAll(".grid img").forEach(function(i){i.src=i.src.split("?")[0]+"?"+Date.now()});
+});
+</script>
+</body>
+</html>
