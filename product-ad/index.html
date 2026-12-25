@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商品画像1枚を広告画像に変える 3つの指示文｜タカ</title>
+<meta name="description" content="ChatGPTに商品画像を1枚添付して使う、コピペ用の指示文3つと作例です。登録不要・無料。">
+<style>
+:root{--green:#0e4a32;--deep:#041e15;--gold:#e9be5c;--cream:#faf6ec;--ink:#17241e;--sub:#4c5a53;--line:#d9dfd6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 18px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;overflow-wrap:anywhere}
+.in{max-width:720px;margin:0 auto;padding:0 18px}
+img{display:block;width:100%;height:auto}
+header{background:var(--deep);color:#fff;padding:34px 0 30px}
+header p{margin:14px 0 0;color:#e3ebe5}
+.tag{display:inline-block;background:var(--gold);color:var(--deep);font-weight:800;font-size:15px;line-height:1.5;padding:4px 14px;border-radius:99px}
+h1{font-size:clamp(29px,8vw,44px);line-height:1.32;font-weight:900;margin:14px 0 0}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font-size:clamp(24px,6.2vw,32px);line-height:1.4;font-weight:900;margin:52px 0 14px}
+h3{font-size:23px;line-height:1.4;font-weight:900;margin:0}
+.nb{display:inline-block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+figure{margin:0}
+figure img{border-radius:12px}
+figcaption{font-size:15px;line-height:1.5;font-weight:700;margin-top:6px}
+header figcaption{color:#e3ebe5}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid var(--line)}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:14px;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-weight:900;display:grid;place-items:center}
+ol.steps b{display:block}
+.card{background:#fff;border-radius:18px;margin:22px 0;padding:22px 18px;border:1px solid var(--line)}
+.card .pair{margin:14px 0 18px}
+.card>p{margin:6px 0 0;color:var(--sub);font-size:17px}
+.prompt{white-space:pre-wrap;background:#f1f5f0;border-radius:12px;padding:16px;margin:0 0 12px;font:500 17px/1.75 inherit;font-family:inherit}
+button{width:100%;min-height:58px;border:0;border-radius:12px;background:var(--green);color:#fff;font:800 19px/1.3 inherit;font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+button.ok{background:var(--gold);color:var(--deep)}
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.posters img{border-radius:8px}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{padding:11px 0 11px 36px;border-bottom:1px solid var(--line);position:relative}
+ul.check li:before{content:"";position:absolute;left:6px;top:17px;width:9px;height:17px;border:solid var(--green);border-width:0 4px 4px 0;transform:rotate(42deg)}
+.note{background:#fff3d1;border-radius:14px;padding:16px 18px;margin:22px 0;font-size:17px}
+footer{background:var(--deep);color:#cfdad3;margin-top:56px;padding:28px 0 40px;font-size:15px}
+footer p{margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<span class="tag">登録不要・無料</span>
+<h1><span class="nb">商品画像1枚を</span><span class="nb"><em>広告画像</em>に変える</span><span class="nb">3つの指示文</span></h1>
+<p>ChatGPTに画像を1枚添付して、指示文を貼り付けるだけ。デザインの経験がなくても試せます。</p>
+<div class="pair">
+<figure><img src="images/before.jpg" width="1000" height="1000" alt="窓辺の机に置いた架空のコーヒー袋の、普通の商品画像"><figcaption>元の画像</figcaption></figure>
+<figure><img src="images/magazine.jpg" width="1000" height="1000" alt="同じコーヒー袋を深緑の背景と木の台で見せた広告風の画像"><figcaption>雑誌広告風の作例</figcaption></figure>
+</div>
+</div></header>
+
+<main class="in">
+<div class="note"><b>このページの作例について</b><br>「MORI COFFEE」は架空の商品です。元の画像も作例もChatGPTの画像生成で作りました。お店からの依頼や、販売の実績ではありません。</div>
+
+<h2>使い方は3ステップ</h2>
+<ol class="steps">
+<li><b>商品画像を1枚添付する</b>ChatGPTの入力欄にある「＋」から画像を選びます。明るい場所で、商品全体とラベルが写った画像が向いています。</li>
+<li><b>指示文を貼り付けて送る</b>下の3つから1つ選び、「コピーする」を押して、入力欄に貼り付けます。</li>
+<li><b>実物と見比べて直す</b>形・色・ラベルの文字を確認します。違うところは「ラベルの文字を元の画像と同じにしてください」のように伝えます。</li>
+</ol>
+
+<h2>コピペ用の指示文</h2>
+
+<section class="card">
+<h3>1. 高級感のある雑誌広告風</h3>
+<p>落ち着いた色と柔らかい光で、特別感を出したいときに。</p>
+<div class="pair">
+<figure><img src="images/before.jpg" width="1000" height="1000" loading="lazy" alt="元の商品画像"><figcaption>元の画像</figcaption></figure>
+<figure><img src="images/magazine.jpg" width="1000" height="1000" loading="lazy" alt="深緑の背景の雑誌広告風の作例"><figcaption>作例</figcaption></figure>
+</div>
+<div class="prompt" id="p1">添付した商品画像をもとに、高級感のある雑誌広告風の画像を1枚作ってください。
+・背景は深い緑、アクセントは金色
+・柔らかい光を当て、商品を主役にする
+・縦長で、上に見出しを入れられる余白を残す
+・商品の形、色、ラベルの文字とデザインは変えない
+・商品に関する説明や価格、文字は追加しない</div>
+<button type="button" data-copy="p1">指示文1をコピーする</button>
+</section>
+
+<section class="card">
+<h3>2. 特徴が伝わるネットショップ風</h3>
+<p>商品をはっきり見せたいときに。〔　〕の中は、実物で確認できることに書き換えてください。</p>
+<div class="pair">
+<figure><img src="images/before.jpg" width="1000" height="1000" loading="lazy" alt="元の商品画像"><figcaption>元の画像</figcaption></figure>
+<figure><img src="images/shop.jpg" width="1000" height="1000" loading="lazy" alt="明るい背景のネットショップ風の作例"><figcaption>作例</figcaption></figure>
+</div>
+<div class="prompt" id="p2">添付した商品画像をもとに、商品の特徴がひと目で分かる、ネットショップ向けの広告画像を1枚作ってください。
+・背景は明るくシンプルにし、商品を大きく見せる
+・入れる特徴はこの3つだけ：〔特徴1〕〔特徴2〕〔特徴3〕
+・文字は大きく、短く、読みやすくする
+・商品の形、色、ラベルの文字とデザインは変えない
+・ここに書いていない効果、産地、価格、付属品は入れない</div>
+<button type="button" data-copy="p2">指示文2をコピーする</button>
+</section>
+
+<section class="card">
+<h3>3. 贈り物にしたくなるギフト風</h3>
+<p>贈り物の季節や、感謝を伝える場面の案内に。</p>
+<div class="pair">
+<figure><img src="images/before.jpg" width="1000" height="1000" loading="lazy" alt="元の商品画像"><figcaption>元の画像</figcaption></figure>
+<figure><img src="images/gift.jpg" width="1000" height="1000" loading="lazy" alt="布とリボンを添えた温かいギフト風の作例"><figcaption>作例</figcaption></figure>
+</div>
+<div class="prompt" id="p3">添付した商品画像をもとに、贈り物にしたくなる温かい雰囲気の広告画像を1枚作ってください。
+・クリーム色と茶色を中心に、自然光のような柔らかい光にする
+・布やリボンは飾りとして控えめに添え、商品を隠さない
+・縦長で、上に見出しを入れられる余白を残す
+・商品の形、色、ラベルの文字とデザインは変えない
+・商品に関する説明や価格、文字は追加しない</div>
+<button type="button" data-copy="p3">指示文3をコピーする</button>
+</section>
+
+<h2>文字を入れた仕上がり見本</h2>
+<div class="posters">
+<img src="images/poster-magazine.jpg" width="720" height="1280" loading="lazy" alt="「いつもの一杯を、特別に。」と文字を入れた雑誌広告風の見本">
+<img src="images/poster-shop.jpg" width="720" height="1280" loading="lazy" alt="「ひと目で、伝わる。」と文字を入れたネットショップ風の見本">
+<img src="images/poster-gift.jpg" width="720" height="1280" loading="lazy" alt="「大切な人へ、贈る一杯。」と文字を入れたギフト風の見本">
+</div>
+<p>背景はChatGPTで作った画像、文字は後から編集で加えました。日本語の文字は崩れることがあるため、画像だけ作ってもらい、文字は編集アプリで入れる方法もあります。</p>
+
+<h2>使う前の確認</h2>
+<ul class="check">
+<li>袋や容器の形、色、ラベルの文字が実物と同じ</li>
+<li>付いてこない物が、付属品のように見えない。飾りには「写真はイメージです」と添える</li>
+<li>確かめていない効果・産地・価格・受賞歴が入っていない</li>
+<li>お店の商品やロゴは、使ってよいか先に確認した</li>
+<li>人の顔、住所、注文書などが写り込んだ画像を添付していない</li>
+<li>AI画像の扱いについて、載せる先のルールを確認した</li>
+</ul>
+
+<h2>作例を増やすなら</h2>
+<p>まずは家にある商品1つで、3つの指示文を試してみてください。「元の画像」と「作例」を並べて残しておくと、お店の商品紹介や広告画像づくりを提案するときの見本になります。練習で作ったものには「練習用の作例」と書いておくと、実際の仕事と区別できます。</p>
+<div class="note">同じ指示文でも、仕上がりは毎回変わります。使える機能や作れる枚数は、ChatGPTのプランや時期によって異なります。このページは収入や受注を保証するものではありません。</div>
+</main>
+
+<footer><div class="in">
+<p><b>タカ｜62歳からのAI独立</b>　@taka_ai_mirai</p>
+<p>ChatGPTはOpenAIのサービスです。このページは個人が作成したもので、OpenAIとは関係ありません。</p>
+</div></footer>
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function(b){
+  var label=b.textContent,timer;
+  b.setAttribute('aria-live','polite');
+  function show(t,ok){b.textContent=t;b.classList.toggle('ok',ok);clearTimeout(timer);timer=setTimeout(function(){b.textContent=label;b.classList.remove('ok')},2600)}
+  function select(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  function fallback(el){ // アプリ内ブラウザなど、通常のコピーが使えない場合
+    var ta=document.createElement('textarea');ta.value=el.textContent;ta.readOnly=true;ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    ta.remove();
+    if(ok){show('コピーしました',true)}else{select(el);show('文字を長押ししてコピーしてください',false)}
+  }
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.copy);
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.textContent).then(function(){show('コピーしました',true)},function(){fallback(el)})}
+    else fallback(el);
+  });
+});
+</script>
+</body>
+</html>
